@@ -83,17 +83,6 @@ src/
 
 React + TypeScript, Vite, Tailwind CSS, Recharts, and Lucide React. Hash-based routes and relative asset paths support GitHub Pages project URLs and direct refreshes without server rewrites. Minor dataset preference uses local storage with an in-memory fallback.
 
-## 60–90 second presentation script
-
-1. **0–10 sec:** Overview: explain the purpose and three features.
-2. **10–20 sec:** Select **Demo Data** in the header. Point out that the scores are illustrative.
-3. **20–30 sec:** Open **Players**, then **Shane Van Boening → View Profile**. Show the computed statistics, chart, numeric values, and match records.
-4. **30–55 sec:** Open **Compare**. Default is Efren Reyes vs. Shane Van Boening. Change a selector to Joshua Filler and show the chart, observations, and head-to-head record update. Use **Swap players** if desired.
-5. **55–70 sec:** Open **Tournaments**, filter a year or event, and show chart/table results.
-6. **70–90 sec:** Switch to **Verified Data**, show the two linked official finals and limited sample notice. Open **About, sources & accessibility**, and show keyboard focus or a chart’s numeric equivalent.
-
-Before recording, select Demo Data if a previous session saved Verified Data. No live API or network fetch is required for the demonstration.
-
 ## Deployment
 
 The GitHub Actions workflow runs tests and builds on every push to `main`, then publishes `dist/` to GitHub Pages. Repository Settings → Pages must use **GitHub Actions** as its build source. Public Pages hosting uses a public GitHub repository. Local use does not depend on deployment.
