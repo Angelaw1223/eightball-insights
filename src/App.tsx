@@ -18,7 +18,8 @@ function route() { return window.location.hash.slice(1) || '/'; }
 export default function App() {
  const [path,setPath]=useState(route),[mode,setMode]=useState<DataType>(initialMode),[open,setOpen]=useState(false);
  const main=useRef<HTMLElement>(null);
- useEffect(()=>{ const onHash=()=>{setPath(route());setOpen(false);window.scrollTo({top:0,behavior:'instant'}); main.current?.focus();}; window.addEventListener('hashchange',onHash);return()=>window.removeEventListener('hashchange',onHash); },[]);
+ useEffect(()=>{ const onHash=()=>{setPath(route());setOpen(false);}; window.addEventListener('hashchange',onHash);return()=>window.removeEventListener('hashchange',onHash); },[]);
+ useEffect(()=>{main.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});},[path]);
  useEffect(()=>{try {localStorage.setItem('eightball-data-mode',mode);}catch{/* Browser storage is optional. */}},[mode]);
  useEffect(()=>{const name=path.startsWith('/players/')?players.find(p=>p.id===path.split('/')[2])?.name:nav.find(n=>n.path===path)?.label;document.title=`${name ?? 'About'} | EightBall Insights`;},[path]);
  const records=matches.filter(m=>m.dataType===mode), profile=players.find(p=>p.id===path.split('/')[2]);
